@@ -11,6 +11,8 @@ from .config import (
 )
 from .models import Alert, AlertProcessingResult
 from .manager import AlertManager
+from .filter import AlertFilter, FilterDecision
+from .aggregator import AlertAggregator
 
 __all__ = [
     "AlertConfig",
@@ -20,4 +22,7 @@ __all__ = [
     "Alert",
     "AlertProcessingResult",
     "AlertManager",
+    "AlertFilter",
+    "FilterDecision",
+    "AlertAggregator",
 ]
