@@ -1,0 +1,8 @@
+# BT4 - TC04: Filter theo severity
+# Input: 4 rule voi priority 1 (CRITICAL), 2 (HIGH), 3 (MEDIUM), 4 (LOW) va 4 goi HTTP tuong ung.
+# Expected voi --min-severity HIGH: chi giu lai 2 alert CRITICAL (400041) va HIGH (400042); loai 2 alert MEDIUM/LOW.
+
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC04 Critical alert"; content:"TC04-CRIT"; sid:400041; rev:1; classtype:trojan-activity; priority:1;)
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC04 High alert"; content:"TC04-HIGH"; sid:400042; rev:1; classtype:attempted-admin; priority:2;)
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC04 Medium alert"; content:"TC04-MED"; sid:400043; rev:1; classtype:attempted-recon; priority:3;)
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC04 Low alert"; content:"TC04-LOW"; sid:400044; rev:1; classtype:misc-activity; priority:4;)
