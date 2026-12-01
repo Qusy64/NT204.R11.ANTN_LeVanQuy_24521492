@@ -1,0 +1,19 @@
+IDS SECURITY REPORT
+Period: 2025-11-15 10:10:00 UTC -> 2025-11-15 10:10:05 UTC
+Total alerts: 1 | Total events (aggregated count): 2 | Critical: 1 | High: 0 | Medium: 0 | Low: 0
+Top SID: 400141 (2) | Top source: 10.0.0.5 (2)
+
+Top-5 SIDs:
+  1. 400141 - TC14 Report consistency (count=2, alerts=1)
+Top-5 Classtypes:
+  1. trojan-activity (count=2, alerts=1)
+Top-5 Source IPs:
+  1. 10.0.0.5 (count=2, alerts=1)
+Top-5 Destination IPs:
+  1. 192.168.1.20 (count=2, alerts=1)
+Transport Protocols:
+  1. TCP (count=2, alerts=1)
+Application Protocols:
+  1. HTTP (count=2, alerts=1)
+Alerts Over Time (hour):
+  2025-11-15 10:00: alerts=1, count=2

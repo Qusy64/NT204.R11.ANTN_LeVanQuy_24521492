@@ -1,0 +1,76 @@
+{
+  "period": {
+    "from": "2025-11-15 10:10:00 UTC",
+    "to": "2025-11-15 10:10:05 UTC"
+  },
+  "summary": {
+    "total_alerts": 1,
+    "total_count": 2,
+    "severity_distribution": {
+      "CRITICAL": 1,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "severity_event_counts": {
+      "CRITICAL": 2,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    }
+  },
+  "top_n": 5,
+  "time_granularity": "hour",
+  "top_sids": [
+    {
+      "key": "400141",
+      "alerts": 1,
+      "count": 2,
+      "label": "TC14 Report consistency"
+    }
+  ],
+  "top_classtypes": [
+    {
+      "key": "trojan-activity",
+      "alerts": 1,
+      "count": 2
+    }
+  ],
+  "top_src_ips": [
+    {
+      "key": "10.0.0.5",
+      "alerts": 1,
+      "count": 2
+    }
+  ],
+  "top_dst_ips": [
+    {
+      "key": "192.168.1.20",
+      "alerts": 1,
+      "count": 2
+    }
+  ],
+  "protocols": {
+    "transport": [
+      {
+        "key": "TCP",
+        "alerts": 1,
+        "count": 2
+      }
+    ],
+    "application": [
+      {
+        "key": "HTTP",
+        "alerts": 1,
+        "count": 2
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "bucket": "2025-11-15 10:00",
+      "alerts": 1,
+      "count": 2
+    }
+  ]
+}
