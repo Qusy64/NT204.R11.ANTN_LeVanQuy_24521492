@@ -19,6 +19,14 @@ from src.capture import PcapCapture, LiveCapture, BasePacketSource
 from src.pipeline import ParsingPipeline
 from src.logger import JsonLinesLogger
 from src.rules import RuleRepository, RuleEvaluationEngine
+from src.alerts import (
+    AlertConfig,
+    AlertPipeline,
+    create_alert_repository,
+    export_alerts_console,
+    export_alerts_file,
+)
+from src.reports import ReportGenerator, export_report_text, export_report_json
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -112,6 +120,108 @@ def parse_arguments() -> argparse.Namespace:
         help="Policy flag: tag invalid packets with action DROP instead of INSPECT"
     )
 
+    # Alert Module Options (Assignment 4 - Mục 2 & Mục 4)
+    alert_group = parser.add_argument_group("Alert Management Options (Assignment 4)")
+    alert_group.add_argument(
+        "--alert-config",
+        type=str,
+        default=None,
+        help="Path to AlertConfig JSON file"
+    )
+    alert_group.add_argument(
+        "--alert-store",
+        type=str,
+        default=None,
+        help="Path to persistent Alert Repository (.jsonl or .db)"
+    )
+    alert_group.add_argument(
+        "--alert-storage-type",
+        type=str,
+        choices=["jsonl", "sqlite"],
+        default=None,
+        help="Alert Repository backend type: jsonl or sqlite"
+    )
+    alert_group.add_argument(
+        "--min-severity",
+        type=str,
+        choices=["LOW", "MEDIUM", "HIGH", "CRITICAL"],
+        default=None,
+        help="Minimum alert severity threshold"
+    )
+    alert_group.add_argument(
+        "--suppress-sids",
+        type=str,
+        default=None,
+        help="Comma-separated list of rule SIDs to suppress in Alert Filter"
+    )
+    alert_group.add_argument(
+        "--agg-window",
+        type=float,
+        default=None,
+        help="Alert aggregation window in seconds"
+    )
+    alert_group.add_argument(
+        "--no-aggregation",
+        action="store_true",
+        help="Disable alert aggregation (keep every alert separately)"
+    )
+    alert_group.add_argument(
+        "--alert-console",
+        action="store_true",
+        help="Print concise managed alert summaries to console"
+    )
+    alert_group.add_argument(
+        "--alert-summary-file",
+        type=str,
+        default=None,
+        help="Write concise managed alert summaries to a text file"
+    )
+
+    # Report Module Options (Assignment 4 - Mục 3 & Mục 4)
+    report_group = parser.add_argument_group("Report Options (Assignment 4)")
+    report_group.add_argument(
+        "--report",
+        action="store_true",
+        help="Generate security report from Alert Repository (can run standalone without --pcap)"
+    )
+    report_group.add_argument(
+        "--report-from",
+        type=str,
+        default=None,
+        help="Report start time (epoch or ISO-8601 string, e.g. 2026-11-15T00:00:00Z)"
+    )
+    report_group.add_argument(
+        "--report-to",
+        type=str,
+        default=None,
+        help="Report end time (epoch or ISO-8601 string)"
+    )
+    report_group.add_argument(
+        "--report-top-n",
+        type=int,
+        default=None,
+        help="Top-N entries to include in report rankings"
+    )
+    report_group.add_argument(
+        "--report-granularity",
+        type=str,
+        choices=["hour", "minute"],
+        default="hour",
+        help="Time bucket granularity for report timeline (default: hour)"
+    )
+    report_group.add_argument(
+        "--report-text",
+        type=str,
+        default=None,
+        help="Optional output path for human-readable text report"
+    )
+    report_group.add_argument(
+        "--report-json",
+        type=str,
+        default=None,
+        help="Optional output path for machine-readable JSON report"
+    )
+
     return parser.parse_args()
 
 
@@ -167,6 +277,77 @@ def run_rule_validation_mode(repo: RuleRepository, rules_path: str) -> int:
     return 0
 
 
+def _build_alert_config(args: argparse.Namespace) -> AlertConfig:
+    """Builds AlertConfig from optional JSON file and explicit CLI overrides."""
+    if args.alert_config:
+        cfg = AlertConfig.from_json_file(args.alert_config)
+    else:
+        cfg = AlertConfig()
+
+    overrides = cfg.to_dict()
+    if args.alert_store is not None:
+        overrides["storage_path"] = args.alert_store
+    if args.alert_storage_type is not None:
+        overrides["storage_type"] = args.alert_storage_type
+    if args.min_severity is not None:
+        overrides["min_severity"] = args.min_severity
+    if args.suppress_sids is not None:
+        overrides["suppressed_sids"] = [
+            int(s.strip()) for s in args.suppress_sids.split(",") if s.strip().isdigit()
+        ]
+    if args.agg_window is not None:
+        overrides["aggregation_window_seconds"] = args.agg_window
+    if args.no_aggregation:
+        overrides["aggregation_enabled"] = False
+    if args.report_top_n is not None:
+        overrides["report_top_n"] = args.report_top_n
+
+    return AlertConfig.from_dict(overrides)
+
+
+def _should_enable_alert_module(args: argparse.Namespace) -> bool:
+    """Determines whether Assignment 4 Alert Pipeline should be activated during packet processing."""
+    return any([
+        args.alert_config is not None,
+        args.alert_store is not None,
+        args.alert_storage_type is not None,
+        args.min_severity is not None,
+        args.suppress_sids is not None,
+        args.agg_window is not None,
+        args.no_aggregation,
+        args.alert_console,
+        args.alert_summary_file is not None,
+        args.report,
+        args.report_text is not None,
+        args.report_json is not None,
+    ])
+
+
+def _run_report_generation(args: argparse.Namespace, alert_cfg: AlertConfig) -> int:
+    """Queries AlertRepository and renders text/JSON security reports."""
+    repository = create_alert_repository(alert_cfg)
+    generator = ReportGenerator(repository=repository, config=alert_cfg)
+    report = generator.generate(
+        from_time=args.report_from,
+        to_time=args.report_to,
+        top_n=args.report_top_n,
+        time_granularity=args.report_granularity,
+    )
+
+    if args.report_text:
+        export_report_text(report, filepath=args.report_text)
+        print(f"[*] Text Report Written    : {os.path.abspath(args.report_text)}")
+    else:
+        print()
+        export_report_text(report)
+
+    if args.report_json:
+        export_report_json(report, filepath=args.report_json)
+        print(f"[*] JSON Report Written    : {os.path.abspath(args.report_json)}")
+
+    return 0
+
+
 def main() -> int:
     """Main execution orchestrator."""
     args = parse_arguments()
@@ -197,6 +378,17 @@ def main() -> int:
             repo.load_from_file(rules_path, enabled_sids=enabled_sids, disabled_sids=disabled_sids)
 
         return run_rule_validation_mode(repo, rules_path)
+
+    # 1b. Build AlertConfig if any Assignment 4 option is supplied
+    try:
+        alert_cfg = _build_alert_config(args)
+    except (FileNotFoundError, ValueError) as exc:
+        sys.stderr.write(f"[ERROR] Alert configuration error: {exc}\n")
+        return 1
+
+    # Standalone Report Mode (no --pcap / --interface required)
+    if (args.report or args.report_text or args.report_json) and not args.pcap and not args.interface:
+        return _run_report_generation(args, alert_cfg)
 
     # 2. Check Traffic Input Source for Deployment Mode
     if not args.pcap and not args.interface:
@@ -248,11 +440,16 @@ def main() -> int:
     if args.alerts:
         print(f"[*] Detection Alerts output: {args.alerts}")
 
+    alert_pipeline: Optional[AlertPipeline] = (
+        AlertPipeline(config=alert_cfg) if _should_enable_alert_module(args) else None
+    )
+
     pipeline = ParsingPipeline(
         tcp_idle_timeout=args.tcp_timeout,
         udp_idle_timeout=args.udp_timeout,
         drop_invalid=args.drop_invalid,
-        rule_engine=rule_engine
+        rule_engine=rule_engine,
+        alert_pipeline=alert_pipeline,
     )
 
     total_packets = 0
@@ -274,6 +471,9 @@ def main() -> int:
             finally:
                 if alerts_logger:
                     alerts_logger.close()
+
+        # Flush managed alerts (Assignment 4) if AlertPipeline is active
+        managed_alerts = pipeline.flush_managed_alerts()
 
         # Export Flow Records if requested
         all_flows = pipeline.flush_flows()
@@ -311,7 +511,25 @@ def main() -> int:
         print(f" Flows Log Written       : {os.path.abspath(args.output_flows)}")
     if args.alerts:
         print(f" Alerts Log Written      : {os.path.abspath(args.alerts)}")
+    if alert_pipeline is not None:
+        am = alert_pipeline.get_metrics()
+        print(
+            f" Managed Alerts Stored   : {am['alerts_persisted']} "
+            f"(received={am['events_received']}, rejected={am['events_rejected']}, "
+            f"filtered={am['events_filtered']}) -> {os.path.abspath(alert_cfg.storage_path)}"
+        )
     print("=" * 70)
+
+    if alert_pipeline is not None:
+        if args.alert_console and managed_alerts:
+            print("\n[*] MANAGED ALERTS SUMMARY:")
+            export_alerts_console(managed_alerts)
+        if args.alert_summary_file:
+            export_alerts_file(managed_alerts, args.alert_summary_file)
+            print(f"[*] Alert Summary Written  : {os.path.abspath(args.alert_summary_file)}")
+
+    if args.report or args.report_text or args.report_json:
+        _run_report_generation(args, alert_cfg)
 
     return 0
 

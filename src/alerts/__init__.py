@@ -26,6 +26,7 @@ from .output import (
     export_alerts_console,
     export_alerts_file,
 )
+from .pipeline import AlertPipeline
 
 __all__ = [
     "AlertConfig",
@@ -47,4 +48,5 @@ __all__ = [
     "format_alerts_text",
     "export_alerts_console",
     "export_alerts_file",
+    "AlertPipeline",
 ]

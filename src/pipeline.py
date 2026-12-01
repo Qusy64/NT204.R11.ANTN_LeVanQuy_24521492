@@ -22,6 +22,7 @@ from src.preprocessor import PreprocessorEngine
 from src.flow import FlowTracker, FlowRecord
 from src.rules.engine import RuleEvaluationEngine
 from src.rules.generator import DetectionEvent
+from src.alerts import Alert, AlertConfig, AlertPipeline
 
 
 class ParsingPipeline:
@@ -36,6 +37,8 @@ class ParsingPipeline:
         udp_idle_timeout: float = 60.0,
         drop_invalid: bool = False,
         rule_engine: Optional[RuleEvaluationEngine] = None,
+        alert_config: Optional[AlertConfig] = None,
+        alert_pipeline: Optional[AlertPipeline] = None,
     ):
         """
         Args:
@@ -43,6 +46,8 @@ class ParsingPipeline:
             udp_idle_timeout: Inactivity seconds before a UDP flow expires.
             drop_invalid: Policy flag; if True, invalid events are tagged action 'DROP'.
             rule_engine: Core IDS Rule Evaluation Engine instance (Assignment 3).
+            alert_config: Optional AlertConfig to enable Alert Module (Assignment 4).
+            alert_pipeline: Optional pre-built AlertPipeline instance (Assignment 4).
         """
         self.decoder = DecoderEngine()
         self.preprocessor = PreprocessorEngine(drop_invalid=drop_invalid)
@@ -51,8 +56,15 @@ class ParsingPipeline:
             udp_idle_timeout=udp_idle_timeout
         )
         self.rule_engine = rule_engine
+        if alert_pipeline is not None:
+            self.alert_pipeline: Optional[AlertPipeline] = alert_pipeline
+        elif alert_config is not None:
+            self.alert_pipeline = AlertPipeline(config=alert_config)
+        else:
+            self.alert_pipeline = None
         self.expired_flows: List[FlowRecord] = []
         self.alerts: List[DetectionEvent] = []
+        self.managed_alerts: List[Alert] = []
 
     def process_packet(
         self,
@@ -148,6 +160,12 @@ class ParsingPipeline:
                 event.alerts = detected
                 if detected:
                     self.alerts.extend(detected)
+                    # Stage 6: Alert Management, Filtering, Aggregation & Storage (Bài tập 4)
+                    if self.alert_pipeline is not None:
+                        for det in detected:
+                            emitted = self.alert_pipeline.process_detection_event(det)
+                            if emitted:
+                                self.managed_alerts.extend(emitted)
 
         except Exception as exc:
             event.errors.append(f"Post-processing pipeline error: {str(exc)}")
@@ -185,6 +203,18 @@ class ParsingPipeline:
         """
         ret = list(self.alerts)
         self.alerts = []
+        return ret
+
+    def flush_managed_alerts(self) -> List[Alert]:
+        """
+        Flushes remaining aggregated alerts from AlertPipeline and returns all managed alerts.
+        """
+        if self.alert_pipeline is not None:
+            remaining = self.alert_pipeline.flush()
+            if remaining:
+                self.managed_alerts.extend(remaining)
+        ret = list(self.managed_alerts)
+        self.managed_alerts = []
         return ret
 
 
