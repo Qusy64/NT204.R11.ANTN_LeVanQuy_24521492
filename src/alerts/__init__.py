@@ -13,6 +13,19 @@ from .models import Alert, AlertProcessingResult
 from .manager import AlertManager
 from .filter import AlertFilter, FilterDecision
 from .aggregator import AlertAggregator
+from .repository import (
+    AlertQuery,
+    BaseAlertRepository,
+    JsonLinesAlertRepository,
+    SqliteAlertRepository,
+    create_alert_repository,
+    parse_time_bound,
+)
+from .output import (
+    format_alerts_text,
+    export_alerts_console,
+    export_alerts_file,
+)
 
 __all__ = [
     "AlertConfig",
@@ -25,4 +38,13 @@ __all__ = [
     "AlertFilter",
     "FilterDecision",
     "AlertAggregator",
+    "AlertQuery",
+    "BaseAlertRepository",
+    "JsonLinesAlertRepository",
+    "SqliteAlertRepository",
+    "create_alert_repository",
+    "parse_time_bound",
+    "format_alerts_text",
+    "export_alerts_console",
+    "export_alerts_file",
 ]
