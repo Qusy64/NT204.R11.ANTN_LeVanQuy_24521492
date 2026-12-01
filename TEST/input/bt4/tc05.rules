@@ -1,0 +1,6 @@
+# BT4 - TC05: Filter theo SID (Suppression)
+# Input: 2 rule (400051 priority=1 CRITICAL, 400052 priority=2 HIGH) va 2 goi HTTP tuong ung.
+# Expected voi --suppress-sids 400051: SID 400051 bi loai du co severity CRITICAL; chi SID 400052 duoc luu.
+
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC05 Suppressed SID"; content:"TC05-SUPPRESS"; sid:400051; rev:1; classtype:trojan-activity; priority:1;)
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC05 Kept SID"; content:"TC05-KEEP"; sid:400052; rev:1; classtype:attempted-admin; priority:2;)
