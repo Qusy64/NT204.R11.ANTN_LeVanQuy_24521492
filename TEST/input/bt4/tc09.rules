@@ -1,0 +1,2 @@
+# BT4 - TC09: Repository (SQLite) luu va doc lai khong mat truong
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC09 SQLite persistence"; content:"TC09-DB"; sid:400091; rev:1; classtype:misc-activity; priority:2;)
