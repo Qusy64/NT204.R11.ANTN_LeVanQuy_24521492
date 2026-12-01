@@ -1,0 +1,5 @@
+# BT4 - TC01: Detection Event hop le
+# Input: tc01.pcap gom 2 goi TCP/HTTP chua chuoi "TC01-HELLO" tu 10.0.0.5 -> 192.168.1.20:80.
+# Expected: Tao 2 Alert Object day du truong bat buoc (timestamp, sid, severity=HIGH, src_ip, dst_ip, protocol, application_protocol, flow_id) va alert_id duy nhat khac nhau.
+
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC01 Valid Detection Event"; content:"TC01-HELLO"; sid:400001; rev:1; classtype:misc-activity; priority:2;)
