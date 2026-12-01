@@ -1,0 +1,97 @@
+{
+  "period": {
+    "from": "2025-11-15 10:08:20 UTC",
+    "to": "2025-11-15 10:08:24 UTC"
+  },
+  "summary": {
+    "total_alerts": 5,
+    "total_count": 5,
+    "severity_distribution": {
+      "CRITICAL": 3,
+      "HIGH": 2,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "severity_event_counts": {
+      "CRITICAL": 3,
+      "HIGH": 2,
+      "MEDIUM": 0,
+      "LOW": 0
+    }
+  },
+  "top_n": 2,
+  "time_granularity": "hour",
+  "top_sids": [
+    {
+      "key": "400121",
+      "alerts": 3,
+      "count": 3,
+      "label": "TC12 Top1"
+    },
+    {
+      "key": "400122",
+      "alerts": 2,
+      "count": 2,
+      "label": "TC12 Top2"
+    }
+  ],
+  "top_classtypes": [
+    {
+      "key": "trojan-activity",
+      "alerts": 3,
+      "count": 3
+    },
+    {
+      "key": "attempted-admin",
+      "alerts": 2,
+      "count": 2
+    }
+  ],
+  "top_src_ips": [
+    {
+      "key": "10.0.0.5",
+      "alerts": 3,
+      "count": 3
+    },
+    {
+      "key": "10.0.0.8",
+      "alerts": 2,
+      "count": 2
+    }
+  ],
+  "top_dst_ips": [
+    {
+      "key": "192.168.1.20",
+      "alerts": 3,
+      "count": 3
+    },
+    {
+      "key": "192.168.1.30",
+      "alerts": 2,
+      "count": 2
+    }
+  ],
+  "protocols": {
+    "transport": [
+      {
+        "key": "TCP",
+        "alerts": 5,
+        "count": 5
+      }
+    ],
+    "application": [
+      {
+        "key": "HTTP",
+        "alerts": 5,
+        "count": 5
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "bucket": "2025-11-15 10:00",
+      "alerts": 5,
+      "count": 5
+    }
+  ]
+}
