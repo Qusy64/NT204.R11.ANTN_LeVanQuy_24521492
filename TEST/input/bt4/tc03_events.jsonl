@@ -1,0 +1,5 @@
+{"timestamp": 1763200200.0, "timestamp_iso": "2025-11-15T08:30:00+00:00", "sid": 400031, "rev": 1, "msg": "TC03 Complete event", "priority": 2, "classtype": "attempted-admin", "src_ip": "10.0.0.5", "dst_ip": "192.168.1.20", "src_port": 53001, "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F301"}
+{"timestamp": 1763200201.0, "sid": 400032, "src_ip": "10.0.0.5", "dst_ip": "192.168.1.20", "protocol": "TCP"}
+{"timestamp": 1763200202.0, "dst_ip": "192.168.1.20", "protocol": "TCP", "msg": "Missing sid and src_ip"}
+{"timestamp": "not-a-timestamp", "sid": 0, "src_ip": "10.0.0.5", "dst_ip": "", "protocol": "UDP"}
+null
