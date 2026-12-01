@@ -1,0 +1,3 @@
+# BT4 - TC13: Protocol va Time statistics
+alert tcp any any -> any 80 (msg:"TC13 HTTP"; content:"TC13-HTTP"; sid:400131; rev:1; classtype:attempted-admin; priority:2;)
+alert udp any any -> any 53 (msg:"TC13 DNS"; content:"tc13dns"; sid:400132; rev:1; classtype:attempted-recon; priority:3;)

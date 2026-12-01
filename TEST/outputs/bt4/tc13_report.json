@@ -1,0 +1,112 @@
+{
+  "period": {
+    "from": "2025-11-15 09:46:40 UTC",
+    "to": "2025-11-15 10:46:50 UTC"
+  },
+  "summary": {
+    "total_alerts": 3,
+    "total_count": 3,
+    "severity_distribution": {
+      "CRITICAL": 0,
+      "HIGH": 2,
+      "MEDIUM": 1,
+      "LOW": 0
+    },
+    "severity_event_counts": {
+      "CRITICAL": 0,
+      "HIGH": 2,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  "top_n": 5,
+  "time_granularity": "hour",
+  "top_sids": [
+    {
+      "key": "400131",
+      "alerts": 2,
+      "count": 2,
+      "label": "TC13 HTTP"
+    },
+    {
+      "key": "400132",
+      "alerts": 1,
+      "count": 1,
+      "label": "TC13 DNS"
+    }
+  ],
+  "top_classtypes": [
+    {
+      "key": "attempted-admin",
+      "alerts": 2,
+      "count": 2
+    },
+    {
+      "key": "attempted-recon",
+      "alerts": 1,
+      "count": 1
+    }
+  ],
+  "top_src_ips": [
+    {
+      "key": "10.0.0.5",
+      "alerts": 2,
+      "count": 2
+    },
+    {
+      "key": "10.0.0.9",
+      "alerts": 1,
+      "count": 1
+    }
+  ],
+  "top_dst_ips": [
+    {
+      "key": "192.168.1.20",
+      "alerts": 2,
+      "count": 2
+    },
+    {
+      "key": "8.8.8.8",
+      "alerts": 1,
+      "count": 1
+    }
+  ],
+  "protocols": {
+    "transport": [
+      {
+        "key": "TCP",
+        "alerts": 2,
+        "count": 2
+      },
+      {
+        "key": "UDP",
+        "alerts": 1,
+        "count": 1
+      }
+    ],
+    "application": [
+      {
+        "key": "HTTP",
+        "alerts": 2,
+        "count": 2
+      },
+      {
+        "key": "DNS",
+        "alerts": 1,
+        "count": 1
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "bucket": "2025-11-15 09:00",
+      "alerts": 1,
+      "count": 1
+    },
+    {
+      "bucket": "2025-11-15 10:00",
+      "alerts": 2,
+      "count": 2
+    }
+  ]
+}

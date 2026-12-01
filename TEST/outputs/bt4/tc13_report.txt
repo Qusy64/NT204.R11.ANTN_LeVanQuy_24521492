@@ -1,0 +1,26 @@
+IDS SECURITY REPORT
+Period: 2025-11-15 09:46:40 UTC -> 2025-11-15 10:46:50 UTC
+Total alerts: 3 | Total events (aggregated count): 3 | Critical: 0 | High: 2 | Medium: 1 | Low: 0
+Top SID: 400131 (2) | Top source: 10.0.0.5 (2)
+
+Top-5 SIDs:
+  1. 400131 - TC13 HTTP (count=2, alerts=2)
+  2. 400132 - TC13 DNS (count=1, alerts=1)
+Top-5 Classtypes:
+  1. attempted-admin (count=2, alerts=2)
+  2. attempted-recon (count=1, alerts=1)
+Top-5 Source IPs:
+  1. 10.0.0.5 (count=2, alerts=2)
+  2. 10.0.0.9 (count=1, alerts=1)
+Top-5 Destination IPs:
+  1. 192.168.1.20 (count=2, alerts=2)
+  2. 8.8.8.8 (count=1, alerts=1)
+Transport Protocols:
+  1. TCP (count=2, alerts=2)
+  2. UDP (count=1, alerts=1)
+Application Protocols:
+  1. HTTP (count=2, alerts=2)
+  2. DNS (count=1, alerts=1)
+Alerts Over Time (hour):
+  2025-11-15 09:00: alerts=1, count=1
+  2025-11-15 10:00: alerts=2, count=2
