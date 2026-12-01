@@ -1,0 +1,2 @@
+[2025-11-15T09:55:00+00:00] [HIGH] A-3DA8D296D831 | SID:400061 (attempted-admin) | 10.0.0.5:56001 -> 192.168.1.20:80 [TCP/HTTP] | flow=tcp_10.0.0.5:56001_192.168.1.20:80 | count=1 | msg="TC06 Event Alpha"
+[2025-11-15T09:55:01+00:00] [MEDIUM] A-7D4FFDEBD826 | SID:400062 (attempted-recon) | 10.0.0.8:56002 -> 192.168.1.20:80 [TCP/HTTP] | flow=tcp_10.0.0.8:56002_192.168.1.20:80 | count=1 | msg="TC06 Event Beta"

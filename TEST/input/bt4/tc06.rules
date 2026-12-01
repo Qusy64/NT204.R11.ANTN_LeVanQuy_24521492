@@ -1,0 +1,6 @@
+# BT4 - TC06: Hai event khac nhau -> Tao hai alert/nhom doc lap
+# Input: 2 goi HTTP khac SID va src_ip den cach nhau 1 giay (trong cung agg-window 60s).
+# Expected: Tao 2 alert/nhom doc lap (khong bi gom nhom voi nhau), moi nhom count=1.
+
+alert tcp any any -> 192.168.1.20 80 (msg:"TC06 Event Alpha"; content:"TC06-ALPHA"; sid:400061; rev:1; classtype:attempted-admin; priority:2;)
+alert tcp any any -> 192.168.1.20 80 (msg:"TC06 Event Beta"; content:"TC06-BETA"; sid:400062; rev:1; classtype:attempted-recon; priority:3;)
