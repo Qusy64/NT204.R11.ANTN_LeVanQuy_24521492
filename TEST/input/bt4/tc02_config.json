@@ -1,0 +1,13 @@
+{
+  "severity_mapping": {
+    "1": "CRITICAL",
+    "2": "HIGH",
+    "3": "MEDIUM",
+    "4": "LOW"
+  },
+  "default_severity": "LOW",
+  "min_severity": "LOW",
+  "aggregation_enabled": false,
+  "storage_type": "jsonl",
+  "storage_path": "TEST/outputs/bt4/tc02.jsonl"
+}

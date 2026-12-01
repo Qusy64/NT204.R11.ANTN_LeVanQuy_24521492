@@ -1,0 +1,8 @@
+# BT4 - TC02: Priority -> Severity mapping theo cau hinh
+# Input: 4 rule voi priority 1, 2, 3, 4 va 4 goi HTTP tuong ung trong tc02.pcap.
+# Expected: priority 1->CRITICAL, 2->HIGH, 3->MEDIUM, 4->LOW theo tc02_config.json.
+
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC02 Priority 1"; content:"TC02-P1"; sid:400021; rev:1; classtype:trojan-activity; priority:1;)
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC02 Priority 2"; content:"TC02-P2"; sid:400022; rev:1; classtype:attempted-admin; priority:2;)
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC02 Priority 3"; content:"TC02-P3"; sid:400023; rev:1; classtype:attempted-recon; priority:3;)
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC02 Priority 4"; content:"TC02-P4"; sid:400024; rev:1; classtype:misc-activity; priority:4;)
